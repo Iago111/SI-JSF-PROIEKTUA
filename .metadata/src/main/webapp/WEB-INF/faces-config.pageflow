@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pageflow:Pageflow xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:pageflow="http://www.sybase.com/suade/pageflow" id="pf17962932768860" configfile="/proiekto/src/main/webapp/WEB-INF/faces-config.xml">
+  <nodes xsi:type="pageflow:PFPage" name="hasiera.xhtml" x="338" y="562" id="pf17962933124591" referenceLink="//@navigationRule.3/@navigationCase.1/@toViewId|" outlinks="pf17962933124592" inlinks="pf17968111018470" path="/hasiera.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="Menua.xhtml" x="554" y="764" id="pf17962933124594" referenceLink="//@navigationRule.3/@navigationCase.0/@toViewId|" inlinks="pf17962933124592 pf17968111018481" path="/Menua.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="EskaintzakKontsultatu.xhtml" x="338" y="178" id="pf17962933124596" referenceLink="//@navigationRule.2/@navigationCase.0/@toViewId|" outlinks="pf17962933124597" inlinks="pf17962933124598" path="/EskaintzakKontsultatu.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="EskaintzaXehetasuna.xhtml" x="122" y="178" id="pf17962933124599" referenceLink="//@navigationRule.2/@fromViewId|" outlinks="pf17962933124598" inlinks="pf17962933124597" path="/EskaintzaXehetasuna.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="*" id="pf17968111018482" referenceLink="//@navigationRule.3/@fromViewId|" outlinks="pf17968111018481 pf17968111018470 pf17968111018483" path="*"/>
+  <nodes xsi:type="pageflow:PFPage" name="NireErosketak.xhtml" id="pf17968111018484" referenceLink="//@navigationRule.3/@navigationCase.2/@toViewId|" inlinks="pf17968111018483" path="/NireErosketak.xhtml"/>
+  <links id="pf17962933124592" target="pf17962933124594" source="pf17962933124591" outcome="menua" redirect="true"/>
+  <links id="pf17962933124597" target="pf17962933124599" source="pf17962933124596" outcome="EskaintzaXehetasuna" redirect="true"/>
+  <links id="pf17962933124598" target="pf17962933124596" source="pf17962933124599" outcome="EskaintzakKontsultatu" redirect="true"/>
+  <links id="pf17968111018481" target="pf17962933124594" source="pf17968111018482" outcome="hasiera" redirect="true"/>
+  <links id="pf17968111018470" target="pf17962933124591" source="pf17968111018482" outcome="logout" redirect="true"/>
+  <links id="pf17968111018483" target="pf17968111018484" source="pf17968111018482" outcome="NireErosketak" redirect="true"/>
+</pageflow:Pageflow>

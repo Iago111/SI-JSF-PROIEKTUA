@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <meta charset="UTF-8" />
+    <title>Eskaintzaren xehetasunak</title>
+    <h:outputStylesheet library="css" name="style.css" />
+</h:head>
+<h:body>
+    <h:form id="xehetasunaForm">
+        <h1>Eskaintzaren xehetasunak</h1>
+
+        <h:panelGroup rendered="#{empty eskaintzakKontsultatuBean.aukeratutakoEskaintza}">
+            <p>Ez dago eskaintzarik aukeratuta.</p>
+        </h:panelGroup>
+
+        <h:panelGrid columns="2" border="1" rendered="#{not empty eskaintzakKontsultatuBean.aukeratutakoEskaintza}">
+            <f:facet name="header">Eskaintzaren datuak:</f:facet>
+
+            <h:outputText value="Eskaintza zenbakia:" />
+            <h:outputText value="#{eskaintzakKontsultatuBean.aukeratutakoEskaintza.saleNumber}" />
+
+            <h:outputText value="Izenburua:" />
+            <h:outputText value="#{eskaintzakKontsultatuBean.aukeratutakoEskaintza.title}" />
+
+            <h:outputText value="Deskribapena:" />
+            <h:outputText value="#{eskaintzakKontsultatuBean.aukeratutakoEskaintza.description}" />
+
+            <h:outputText value="Prezioa:" />
+            <h:outputText value="#{eskaintzakKontsultatuBean.aukeratutakoEskaintza.price}">
+                <f:convertNumber type="currency" currencySymbol="€" />
+            </h:outputText>
+
+            <h:outputText value="Egoera:" />
+            <h:outputText value="#{eskaintzakKontsultatuBean.aukeratutakoEgoeraTestua}" />
+
+            <h:outputText value="Argitaratze data:" />
+            <h:outputText value="#{eskaintzakKontsultatuBean.aukeratutakoEskaintza.publicationDate}">
+                <f:convertDateTime pattern="yyyy-MM-dd" />
+            </h:outputText>
+
+            <h:outputText value="Saltzailea:" />
+            <h:outputText value="#{eskaintzakKontsultatuBean.aukeratutakoSaltzaileEmaila}" />
+
+            <h:outputText value="Irudia:" />
+            <h:panelGroup>
+                <h:panelGroup rendered="#{not empty eskaintzakKontsultatuBean.aukeratutakoIrudiaBase64}">
+                    <img src="#{eskaintzakKontsultatuBean.aukeratutakoIrudiaBase64}"
+                         alt="Eskaintza irudia" width="160" height="160" />
+                </h:panelGroup>
+                <h:outputText value="Irudirik ez"
+                              rendered="#{empty eskaintzakKontsultatuBean.aukeratutakoIrudiaBase64}" />
+            </h:panelGroup>
+        </h:panelGrid>
+
+        <br />
+        <h:commandButton value="Itxi" action="#{eskaintzakKontsultatuBean.itxiXehetasuna}" />
+    </h:form>
+</h:body>
+</html>

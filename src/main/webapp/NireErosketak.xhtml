@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <meta charset="UTF-8" />
+    <title>Nire Erosketak</title>
+    <h:outputStylesheet library="css" name="style.css" />
+</h:head>
+<h:body>
+    <h:form id="erosketakForm" style="width: 760px; max-width: 95vw; margin: 30px auto;">
+        <h1>Nire Erosketak</h1>
+
+        <h:outputText value="Oraindik ez duzu erosketarik egin."
+                      rendered="#{empty nireErosketakBean.erosketak}" />
+
+        <p:dataTable var="p" value="#{nireErosketakBean.erosketak}"
+                     rendered="#{not empty nireErosketakBean.erosketak}"
+                     selectionMode="single"
+                     selection="#{nireErosketakBean.aukeratutakoErosketa}"
+                     rowKey="#{p.sale.saleNumber}">
+
+            <p:ajax event="rowSelect" listener="#{nireErosketakBean.onRowSelect}" />
+
+            <p:column headerText="Produktua">
+                <h:outputText value="#{p.sale.title}" />
+            </p:column>
+            <p:column headerText="Prezioa">
+                <h:outputText value="#{p.sale.price}">
+                    <f:convertNumber type="currency" currencySymbol="€" />
+                </h:outputText>
+            </p:column>
+            <p:column headerText="Saltzailea">
+                <h:outputText value="#{p.sale.seller.name}" />
+            </p:column>
+            <p:column headerText="Erosketa data">
+                <h:outputText value="#{p.purchaseDate}">
+                    <f:convertDateTime pattern="yyyy-MM-dd HH:mm" />
+                </h:outputText>
+            </p:column>
+        </p:dataTable>
+
+        <br />
+        <h:button value="Menura itzuli" outcome="menua" />
+    </h:form>
+</h:body>
+</html>

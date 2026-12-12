@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <meta charset="UTF-8" />
+    <title>Market - Saioa hasi</title>
+    <h:outputStylesheet library="css" name="style.css" />
+</h:head>
+<h:body>
+    <h:form id="hasieraForm">
+        <h1>#{loginBean.erregistroModua ? 'Kontu berria sortu' : 'Saioa hasi'}</h1>
+
+        <h:messages globalOnly="true" style="color: red;" />
+
+        <h:panelGrid columns="2">
+            <h:outputLabel for="email" value="Emaila:" />
+            <h:inputText id="email" value="#{loginBean.email}" required="true"
+                         requiredMessage="Emaila sartzea beharrezkoa da." />
+            <h:outputLabel for="pasahitza" value="Pasahitza:" />
+            
+            <h:inputText id="pasahitza" value="#{loginBean.password}" required="true"
+                         requiredMessage="Pasahitza sartzea beharrezkoa da." />
+
+            <h:outputLabel for="izena" value="Izena:" rendered="#{loginBean.erregistroModua}" />
+            <h:inputText id="izena" value="#{loginBean.izena}" required="#{loginBean.erregistroModua}"
+                         requiredMessage="Izena sartzea beharrezkoa da."
+                         rendered="#{loginBean.erregistroModua}" />
+        </h:panelGrid>
+
+        <br />
+
+        <h:commandButton value="Sartu" action="#{loginBean.sartu}"
+                         rendered="#{not loginBean.erregistroModua}" />
+
+        <h:commandButton value="Erregistratu eta sartu" action="#{loginBean.erregistratu}"
+                         rendered="#{loginBean.erregistroModua}" />
+
+        <br /><br />
+
+        <h:commandLink value="#{loginBean.erregistroModua ? 'Baduzu kontua? Hasi saioa' : 'Ez duzu konturik? Erregistratu hemen'}"
+                       action="#{loginBean.aldatuModua}" immediate="true">
+            <f:ajax render="@form" />
+        </h:commandLink>
+    </h:form>
+</h:body>
+</html>

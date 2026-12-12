@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <meta charset="UTF-8" />
+    <title>Eskaintzak Kontsultatu</title>
+    <h:outputStylesheet library="css" name="style.css" />
+</h:head>
+<f:metadata>
+    <f:viewAction action="#{eskaintzakKontsultatuBean.bilatu}" />
+</f:metadata>
+<h:body>
+    <h:form id="kontsultaForm">
+        <h1>Eskaintzak Kontsultatu</h1>
+
+        <h:messages id="mezuak" globalOnly="true" />
+
+        <h:panelGrid columns="2">
+            <h:outputLabel for="bilaketa" value="Deskribapena / Izenburua:" />
+            <h:inputText id="bilaketa" value="#{eskaintzakKontsultatuBean.bilaketaTestua}">
+                <f:ajax event="keyup" delay="300" execute="@this" listener="#{eskaintzakKontsultatuBean.bilatu}" render="taulaEdukiontzia mezuak" />
+            </h:inputText>
+
+            <h:outputLabel for="dataFiltroa" value="Argitaratze data (aukerakoa):" />
+            <p:datePicker id="dataFiltroa" value="#{eskaintzakKontsultatuBean.argitaratzeData}" pattern="yyyy-MM-dd" />
+
+            <h:outputLabel for="bakarrikArg" value="Data honetan argitaratuak bakarrik:" />
+            <h:selectBooleanCheckbox id="bakarrikArg" value="#{eskaintzakKontsultatuBean.bakarrikArgitaratuak}" />
+        </h:panelGrid>
+
+        <br />
+
+        <h:commandButton value="Bilatu" action="#{eskaintzakKontsultatuBean.bilatu}">
+            <f:ajax execute="@form" render="taulaEdukiontzia mezuak" />
+        </h:commandButton>
+        <h:commandButton value="Garbitu" action="#{eskaintzakKontsultatuBean.garbitu}">
+            <f:ajax execute="@this" render="@form" />
+        </h:commandButton>
+
+        <br /><br />
+
+        <h:panelGroup id="taulaEdukiontzia">
+            <h:outputText value="Ez da eskaintzarik aurkitu."
+                          rendered="#{empty eskaintzakKontsultatuBean.eskaintzak}" />
+
+            <p:dataTable id="taulaPF" var="sale" value="#{eskaintzakKontsultatuBean.eskaintzak}"
+             rendered="#{not empty eskaintzakKontsultatuBean.eskaintzak}"
+             selectionMode="single"
+             selection="#{eskaintzakKontsultatuBean.aukeratutakoEskaintza}"
+             rowKey="#{sale.saleNumber}">
+			    <f:facet name="header">Eskaintzak:</f:facet>
+			
+			    <p:ajax event="rowSelect" listener="#{eskaintzakKontsultatuBean.onRowSelect}" />
+			
+			    <p:column headerText="Titulua">
+			        <h:outputText value="#{sale.title}" />
+			    </p:column>
+			
+			    <p:column headerText="Prezioa" style="width: 110px;">
+			        <h:outputText value="#{sale.price}">
+			            <f:convertNumber type="currency" currencySymbol="€" />
+			        </h:outputText>
+			    </p:column>
+			
+			    <p:column headerText="Argitarapen eguna" style="width: 160px;">
+			        <h:outputText value="#{sale.publicationDate}">
+			            <f:convertDateTime pattern="yyyy-MM-dd" />
+			        </h:outputText>
+			    </p:column>
+			
+			    <p:column headerText="Ekintza" style="width: 130px; text-align: center;">
+				    <p:commandButton value="Erosi"
+				                     action="#{eskaintzakKontsultatuBean.erosi(sale)}"
+				                     rendered="#{loginBean.logeatuta and not sale.sold and sale.seller.email ne loginBean.email}"
+				                     update="@form"
+				                     process="@this"
+				                     onclick="event.stopPropagation();" />
+				
+				    <p:commandButton value="Ezabatu"
+				                     action="#{eskaintzakKontsultatuBean.ezabatu(loginBean.email, sale.saleNumber)}"
+				                     rendered="#{loginBean.logeatuta and not sale.sold and sale.seller.email eq loginBean.email}"
+				                     update="@form"
+				                     process="@this"
+				                     onclick="event.stopPropagation();" />
+				
+				    <h:outputText value="Salduta"
+				                  rendered="#{sale.sold}"
+				                  style="color: #999; font-weight: bold;" />
+				</p:column>
+			</p:dataTable>
+        </h:panelGroup>
+        <br />
+        <h:button value="Hasierara itzuli" outcome="hasiera" />
+    </h:form>
+</h:body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:h="jakarta.faces.html"
+ xmlns:f="jakarta.faces.core"
+ xmlns:p="primefaces">
+<f:view>
+<h:head>
+	<title>Eskaintza Sortzeko Aplikazioa</title>
+	<h:outputStylesheet library="css" name="style.css" />
+	<h:outputScript library="js" name="argazkia.js" />
+</h:head>
+<h:body>
+<h:form enctype="multipart/form-data" style="max-width: 960px;">
+<h3>Nahi duzun produktua igo</h3>
+<p>
+	<h:outputText value="Saltzailea: " style="font-weight: bold;" />
+	<h:outputText value="#{loginBean.email}" />
+</p>
+<table style="width: 100%;">
+	<tr>
+		<td style="vertical-align: top; width: 52%;">
+		<table>
+			<tr>
+				<td>Titulua:</td>
+				<td>
+				    <h:inputText id="titulua" value="#{eskaintzaSortu.titulua}"
+				                 required="true" requiredMessage="Titulua derrigorrezkoa da.">
+				        <f:validateLength minimum="3" maximum="50" />
+				        <f:ajax event="blur" render="msgTitulua" />
+				    </h:inputText>
+				    <h:message id="msgTitulua" for="titulua" style="color:red" />
+				</td>			
+			</tr>
+			<tr>
+				<td>Descripzioa:</td>
+				<td>
+				    <h:inputText id="descripzioa" value="#{eskaintzaSortu.description}"
+				                 required="true" requiredMessage="Descripzioa derrigorrezkoa da."
+				                 validatorMessage="Descripzioak 5 eta 200 karaktere artean izan behar ditu.">
+				        <f:validateLength minimum="5" maximum="200" />
+				        <f:ajax event="blur" render="msgDescripzioa" />
+				    </h:inputText>
+				    <h:message id="msgDescripzioa" for="descripzioa" style="color:red" />
+				</td>
+			</tr>
+			<tr>
+				<td>Prezioa:</td>
+				<td>
+				    <h:inputText id="prezioa" value="#{eskaintzaSortu.price}"
+				                 required="true" requiredMessage="Prezioa derrigorrezkoa da."
+				                 converterMessage="Prezioak zenbaki bat izan behar du."
+				                 validatorMessage="Prezioak 0 baino handiagoa izan behar du.">
+				        <f:validateDoubleRange minimum="0.01" />
+				        <f:ajax event="keyup" render="msgPrezioa" />
+				    </h:inputText>
+				    <h:message id="msgPrezioa" for="prezioa" style="color:red" />
+				</td>			
+			</tr>
+			<tr>
+				<td>Egoera:</td>
+				<td>
+					<h:selectOneMenu id="egoera" value="#{eskaintzaSortu.status}" converter="omnifaces.SelectItemsConverter">
+    					<f:selectItems value="#{eskaintzaSortu.egoerak}" var="e" itemValue="#{e}" itemLabel="#{e.mota}" />
+					</h:selectOneMenu>
+				</td>
+			</tr>
+			<tr>
+				<td style="vertical-align: top;">Argazkia:</td>
+				<td>
+					<h:inputFile id="argazkia" value="#{eskaintzaSortu.uploadedFile}"
+					             style="display: none;" onchange="erakutsiIrudia(this)" />
+					<button type="button" class="boton" onclick="document.querySelector('[id$=\'argazkia\']').click();">
+						Fitxategia aukeratu
+					</button>
+					<span id="fitxategiIzena" style="font-size: 13px; color: #555;">Ez da fitxategirik aukeratu</span>
+					<br />
+					<img id="aurrebista" src="#" alt="Irudiaren aurrebista"
+					     style="display: none; max-width: 240px; max-height: 220px; margin-top: 8px; border-radius: 6px; border: 1px solid #ddd;" />
+				</td>
+			</tr>
+		</table>
+		</td>
+
+        <td style="vertical-align: top; width: 48%; padding-left: 16px;">
+		    <strong>Data:</strong><br /><br />
+		    <p:datePicker id="data" value="#{eskaintzaSortu.date}" inline="true"
+		                  required="true" requiredMessage="Data aukeratu behar da."
+		                  validator="#{eskaintzaSortu.balidatuData}">
+		        <p:ajax event="dateSelect" update="msgData" />
+		    </p:datePicker>
+		    <h:message id="msgData" for="data" style="color:red" />
+		</td>
+	</tr>
+</table>
+<p style="margin-top: 20px;">
+	<h:commandButton value="Eskaintza igo" action="#{eskaintzaSortu.eskaintzaIgo}" styleClass="boton"/>
+	<h:commandButton value="Irten" action="#{eskaintzaSortu.irten}" immediate="true" />
+</p>
+<h:messages style="color:blue"/>
+</h:form>
+</h:body>
+</f:view>
+</html>

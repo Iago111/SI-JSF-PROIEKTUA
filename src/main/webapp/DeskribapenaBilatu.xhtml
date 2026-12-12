@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="primefaces">
+<h:head>
+    <meta charset="UTF-8" />
+    <title>Deskribapenaren bidez Bilatu</title>
+    <h:outputStylesheet library="css" name="style.css" />
+</h:head>
+<h:body>
+    <h:form>
+        <h:outputLabel for="desk" value="DESKRIBAPENA: " />
+        <h:inputText id="desk" value="#{eskaintzakKontsultatuBean.bilaketaTestua}" />
+        <h:commandButton value="BILATU" action="#{eskaintzakKontsultatuBean.bilatu}" />
+
+        <br /><br />
+
+        <p:dataTable var="sale" value="#{eskaintzakKontsultatuBean.eskaintzak}"
+                     selectionMode="single"
+                     selection="#{eskaintzakKontsultatuBean.aukeratutakoEskaintza}"
+                     rowKey="#{sale.saleNumber}">
+
+            <p:ajax event="rowSelect" listener="#{eskaintzakKontsultatuBean.onRowSelect}" />
+
+            <p:column headerText="Titulua">
+                <h:outputText value="#{sale.title}" />
+            </p:column>
+            <p:column headerText="Deskribapena">
+                <h:outputText value="#{sale.description}" />
+            </p:column>
+            <p:column headerText="Prezioa">
+                <h:outputText value="#{sale.price}" />
+            </p:column>          
+            <p:ajax event="rowSelect" listener="#{eskaintzakKontsultatuBean.onRowSelect}" />
+           
+        </p:dataTable>
+    </h:form>
+</h:body>
+</html>
